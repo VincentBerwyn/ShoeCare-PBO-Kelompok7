@@ -1,0 +1,8 @@
+<article class="muncul">
+  <a href="KatalogServlet?id=<%= k.getId() %>">
+    <div class="bingkai"><img src="assets/images/<%= aman(k.getGambar()) %>" alt="Sebelum dan sesudah <%= aman(k.getNama()) %>"></div>
+    <div class="baris"><h3><%= aman(k.getNama()) %></h3><strong><%= rupiah(k.getTarif()) %></strong></div>
+    <p><%= aman(k.ringkasan()) %></p>
+    <div class="info"><span><%= durasi(k) %></span><span class="tautan">Lihat Detail →</span></div>
+  </a>
+</article>

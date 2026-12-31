@@ -1,0 +1,11 @@
+<%
+    if (akun == null) {
+        response.sendRedirect(ctx + "/login.jsp");
+        return;
+    }
+    if (akun instanceof Pelanggan) {
+        response.sendRedirect(ctx + "/KatalogServlet");
+        return;
+    }
+    Admin admin = (Admin) akun;
+%>

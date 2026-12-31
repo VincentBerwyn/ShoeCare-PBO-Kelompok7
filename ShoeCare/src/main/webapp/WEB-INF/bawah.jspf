@@ -1,0 +1,58 @@
+  <footer id="kaki">
+    <div class="isi">
+      <div>
+        <h3 class="logo">Shoe<span>Care</span></h3>
+        <p>Dari sepatu harian sampai suede kesayangan, kami rawat tiap pasang sesuai bahannya.</p>
+      </div>
+      <div>
+        <h3>Navigasi</h3>
+        <a href="<%= ctx %>/KatalogServlet">Beranda</a>
+        <a href="<%= ctx %>/KatalogServlet#layanan">Layanan utama</a>
+        <a href="<%= ctx %>/KatalogServlet#tambahan">Layanan tambahan</a>
+        <a href="<%= ctx %>/KatalogServlet#alur">Cara pesan</a>
+        <% if (akun == null) { %>
+          <a href="<%= ctx %>/login.jsp">Masuk ke akun</a>
+        <% } else { %>
+          <a href="<%= ctx %>/login.jsp">Buka akun</a>
+        <% } %>
+      </div>
+      <div>
+        <h3>Panduan perawatan</h3>
+        <% for (Layanan lp : data.layananAktif()) {
+            String teksPanduan = "";
+            if (lp.getGambar().equals("premium-cleaning.webp")) { teksPanduan = "Sepatu berbahan suede"; }
+            if (lp.getGambar().equals("unyellowing.webp")) { teksPanduan = "Sol mulai menguning"; }
+            if (lp.getGambar().equals("whitening.webp")) { teksPanduan = "Sepatu putih kusam"; }
+            if (lp.getGambar().equals("water-repellent.webp")) { teksPanduan = "Perlindungan saat hujan"; }
+            if (!teksPanduan.isEmpty()) { %>
+          <a href="<%= ctx %>/KatalogServlet?id=<%= lp.getId() %>"><%= teksPanduan %></a>
+        <%  }
+           } %>
+      </div>
+      <div>
+        <h3>Hubungi kami</h3>
+        <p>Setiap hari, <%= jamBuka() %></p>
+        <a class="kontak" href="https://wa.me/<%= Pengaturan.WA %>" target="_blank" rel="noopener">
+          <img src="<%= ctx %>/assets/images/whatsapp.webp" width="30" height="30" alt="WhatsApp">
+          <span><%= Pengaturan.NAMA_KONTAK %><br><%= Pengaturan.WA_TAMPIL %></span>
+        </a>
+      </div>
+    </div>
+    <p class="hak">© 2026 ShoeCare</p>
+    <% if (!(akun instanceof Admin)) { %>
+      <a class="wa" href="https://wa.me/<%= Pengaturan.WA %>" target="_blank" rel="noopener" aria-label="Chat WhatsApp dengan <%= Pengaturan.NAMA_KONTAK %>" title="Tanya <%= Pengaturan.NAMA_KONTAK %>">
+        <img src="<%= ctx %>/assets/images/whatsapp.webp" alt="" width="56" height="56"></a>
+    <% } %>
+  </footer>
+
+  <%-- Kotak pertanyaan di dalam aplikasi. Dibuka oleh script.js untuk form yang punya data-tanya. --%>
+  <dialog id="dialog-tanya">
+    <h2>Konfirmasi</h2>
+    <p id="isi-tanya"></p>
+    <div class="deret">
+      <button class="tombol" type="button" onclick="jawabYa()">Ya, lanjutkan</button>
+      <button class="tombol garis" type="button" onclick="jawabTidak()">Tidak</button>
+    </div>
+  </dialog>
+</body>
+</html>

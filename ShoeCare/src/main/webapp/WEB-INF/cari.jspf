@@ -1,0 +1,18 @@
+<%
+    String dicari = "";
+    if (request.getParameter("kode") != null) {
+        dicari = request.getParameter("kode").trim().toUpperCase();
+    }
+
+    Pesanan p = null;
+    String galatCari = "";
+    try {
+        if (angka(dicari) > 0) {
+            p = data.pesanan(angka(dicari));
+        } else if (!dicari.isEmpty()) {
+            p = data.pesananDariKode(dicari);
+        }
+    } catch (PesananTidakDitemukanException ex) {
+        galatCari = "Kode tidak ditemukan";
+    }
+%>

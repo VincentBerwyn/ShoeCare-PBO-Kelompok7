@@ -1,0 +1,13 @@
+<%
+    Pesanan p = null;
+    try {
+        p = data.pesanan(angka(request.getParameter("id")));
+        if (!pelanggan.milikSaya(p)) {
+            throw new PesananTidakDitemukanException(request.getParameter("id"));
+        }
+    } catch (PesananTidakDitemukanException ex) {
+        titipPesan(response, ex.getMessage());
+        response.sendRedirect("profil.jsp");
+        return;
+    }
+%>

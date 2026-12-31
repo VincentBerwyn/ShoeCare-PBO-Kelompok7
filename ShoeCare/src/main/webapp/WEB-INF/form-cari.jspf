@@ -1,0 +1,7 @@
+<form class="cari" method="get" onsubmit="return periksaForm(this)" novalidate>
+  <div class="kolom">
+    <label>Kode pesanan *<input type="text" name="kode" required placeholder="SC-101" value="<%= aman(dicari) %>"></label>
+    <p class="galat"><%= galatCari %></p>
+  </div>
+  <button class="tombol" type="submit">Cari</button>
+</form>

@@ -1,0 +1,60 @@
+-- Data awal: akun uji dan katalog layanan
+-- Akun uji (hanya untuk localhost):
+--   Admin     : admin@example.test / admin123
+--   Pelanggan : dita@example.test  / dita1234
+USE shoecare;
+
+INSERT INTO pengguna (id, nama, wa, email, sandi_hash, peran) VALUES
+(1, 'Admin Uji', '081200000001', 'admin@example.test', '$2y$10$/o5bhJYbL3FYxNqKTO.45O.0.We1eL92GCW8knvfMR0REWpDhMLlG', 'ADMIN'),
+(2, 'Dita Uji',  '081200000002', 'dita@example.test',  '$2y$10$3Gu/MyrM50bWUwfMjGese.DYbdUTqEaMIg.BJIJmA7ac7ZeSKex9a', 'PELANGGAN');
+
+INSERT INTO layanan (id, nama, kategori, tarif, hari, gambar, deskripsi, area, proses) VALUES
+(11, 'Fast Cleaning', 'UTAMA', 25000, 1, 'fast-cleaning.webp',
+ 'Pas untuk sepatu yang hanya kena debu atau noda ringan di bagian luar. Kami fokus membersihkan bagian luar supaya sepatu cepat siap dipakai lagi. Kalau bagian dalamnya juga kotor, Deep Cleaning lebih cocok.',
+ 'Bagian atas (upper) dan sisi sol (midsole). Tali dibersihkan bila perlu.',
+ CONCAT_WS('\n',
+     'Debu di bagian luar disikat.',
+     'Noda ringan pada upper dan midsole dibersihkan.',
+     'Sepatu dikeringkan dan dicek kembali.')),
+(12, 'Deep Cleaning', 'UTAMA', 45000, 3, 'deep-cleaning.webp',
+ 'Pilih ini kalau nodanya membandel atau bagian dalam sepatu ikut kotor. Kami membersihkan sepatu secara menyeluruh, dari tali sampai tapak bawah. Noda yang sudah sangat lama mungkin masih meninggalkan bekas.',
+ 'Bagian atas (upper), sisi sol (midsole), tapak bawah (outsole), alas dalam (insole), dan tali.',
+ CONCAT_WS('\n',
+     'Tali dan alas dalam dilepas bila memungkinkan.',
+     'Setiap bagian dibersihkan sesuai tingkat nodanya.',
+     'Sepatu dikeringkan, lalu dipasang kembali.')),
+(13, 'Deodorizing', 'TAMBAHAN', 10000, 0, 'deodorizing.webp',
+ 'Pilih ini kalau bagian dalam sepatu mulai berbau apek. Kami membantu mengurangi bau akibat keringat atau lembap. Tidak ada tambahan hari karena selesai bersama layanan utama.',
+ 'Alas dalam (insole) dan lapisan dalam sepatu.',
+ CONCAT_WS('\n',
+     'Bagian dalam sepatu diperiksa.',
+     'Alas dan lapisan dalam dirawat untuk mengurangi bau.',
+     'Bagian dalam dipastikan kering.')),
+(14, 'Premium Cleaning', 'UTAMA', 65000, 4, 'premium-cleaning.webp',
+ 'Untuk suede, nubuck, kulit asli, mesh, atau knit yang perlu penanganan lebih hati-hati. Suede dan nubuck adalah kulit bertekstur halus, sedangkan mesh dan knit adalah kain berpori atau rajut. Kami menyesuaikan sikat, teknik, dan cairan dengan karakter bahannya.',
+ 'Bagian sepatu berbahan suede, nubuck, kulit asli, mesh, atau knit.',
+ CONCAT_WS('\n',
+     'Jenis dan kondisi bahan diperiksa.',
+     'Sikat, teknik, dan cairan disesuaikan dengan bahan.',
+     'Sepatu dibersihkan perlahan, dikeringkan, lalu dicek kembali.')),
+(15, 'Unyellowing', 'TAMBAHAN', 30000, 2, 'unyellowing.webp',
+ 'Cocok kalau sol karet yang tadinya putih atau bening mulai menguning. Warna kuning ini muncul karena oksidasi, yaitu reaksi karet dengan udara seiring waktu. Hasilnya bergantung pada usia dan kondisi sol. Untuk kain atau kulit putih yang kusam, pilih Whitening.',
+ 'Sol karet yang menguning.',
+ CONCAT_WS('\n',
+     'Sol dibersihkan lebih dulu.',
+     'Cairan khusus dioleskan pada bagian yang menguning.',
+     'Sol dirawat dengan bantuan sinar UV, lalu dibersihkan kembali.')),
+(16, 'Whitening', 'TAMBAHAN', 20000, 1, 'whitening.webp',
+ 'Untuk kain, kulit putih, atau tali yang masih terlihat kusam setelah dibersihkan. Whitening mencerahkan bagian atas sepatu dan tali. Kalau yang menguning adalah sol karetnya, pilih Unyellowing.',
+ 'Bagian atas (upper), kain, kulit putih, atau tali yang kusam.',
+ CONCAT_WS('\n',
+     'Bahan dan bagian yang kusam diperiksa.',
+     'Bagian tersebut dirawat agar tampak lebih cerah.',
+     'Sepatu dikeringkan dan warnanya dicek kembali.')),
+(17, 'Water Repellent', 'TAMBAHAN', 25000, 1, 'water-repellent.webp',
+ 'Berguna kalau sepatumu sering dipakai saat gerimis atau melewati jalan basah. Lapisan pelindung membantu menahan cipratan agar air tidak cepat meresap. Sepatu tetap bisa basah kalau terendam atau terkena hujan deras.',
+ 'Permukaan luar sepatu yang sudah bersih dan kering.',
+ CONCAT_WS('\n',
+     'Sepatu dipastikan bersih dan kering.',
+     'Lapisan pelindung diberikan merata di permukaan luar.',
+     'Sepatu didiamkan sampai lapisannya kering.'));

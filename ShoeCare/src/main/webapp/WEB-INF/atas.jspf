@@ -1,0 +1,62 @@
+<%
+    // Pesan dari PHP, contohnya "ok|Berhasil masuk." atau "gagal|Sandi salah."
+    String pesan = ambilPesan(request, response);
+%>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= aman(judul) %> | ShoeCare</title>
+  <link rel="icon" href="<%= ctx %>/assets/images/ikon.svg">
+  <link rel="stylesheet" href="<%= ctx %>/assets/style.css?v=3">
+  <script src="<%= ctx %>/assets/script.js?v=2"></script>
+</head>
+<body>
+  <header id="kepala">
+    <div class="isi">
+      <a class="logo" href="<%= ctx %>/KatalogServlet"><img width="36" height="36" src="<%= ctx %>/assets/images/ikon.svg" alt="">Shoe<span>Care</span></a>
+      <% if (!(akun instanceof Admin)) { %>
+        <a class="wa-kecil" href="https://wa.me/<%= Pengaturan.WA %>" target="_blank" rel="noopener" aria-label="Chat WhatsApp dengan <%= Pengaturan.NAMA_KONTAK %>"><img src="<%= ctx %>/assets/images/whatsapp.webp" alt=""></a>
+      <% } %>
+      <button class="tombol-menu" type="button" aria-expanded="false" onclick="bukaMenu(this)">Menu</button>
+      <nav id="menu">
+        <% if (akun == null) { %>
+          <a href="<%= ctx %>/KatalogServlet">Beranda</a>
+          <a href="<%= ctx %>/KatalogServlet#layanan">Layanan</a>
+          <a href="<%= ctx %>/KatalogServlet#alur">Cara Pesan</a>
+          <a class="masuk" href="<%= ctx %>/login.jsp">Masuk</a>
+        <% } else {
+            // Alamat setiap menu
+            Map<String, String> alamat = new HashMap<>();
+            if (akun instanceof Admin) {
+                alamat.put("Beranda", "/DashboardServlet");
+                alamat.put("Pesanan", "/admin/pesanan.jsp");
+                alamat.put("Reservasi", "/admin/verifikasi.jsp");
+                alamat.put("Pengerjaan", "/admin/proses.jsp");
+                alamat.put("Transaksi", "/admin/terima.jsp");
+                alamat.put("Layanan", "/admin/layanan.jsp");
+            } else {
+                alamat.put("Beranda", "/profil.jsp");
+                alamat.put("Layanan", "/KatalogServlet#layanan");
+                alamat.put("Pesanan Saya", "/pesanan.jsp");
+                alamat.put("Profil", "/profil.jsp?ubah=1");
+            }
+            for (String menu : akun.tampilkanMenu()) { %>
+          <a href="<%= ctx %><%= alamat.get(menu) %>"><%= menu %></a>
+        <%  } %>
+          <form method="post" action="<%= php %>akun.php">
+            <input type="hidden" name="aksi" value="keluar">
+            <button type="submit">Keluar</button>
+          </form>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+  <% if (pesan.startsWith("ok|")) { %>
+    <p id="pesan" class="pesan" role="status"><%= aman(pesan.substring(3)) %></p>
+  <% } else if (pesan.startsWith("gagal|")) { %>
+    <p id="pesan" class="pesan salah" role="status"><%= aman(pesan.substring(6)) %></p>
+  <% } else { %>
+    <p id="pesan" class="pesan" role="status" hidden></p>
+  <% } %>

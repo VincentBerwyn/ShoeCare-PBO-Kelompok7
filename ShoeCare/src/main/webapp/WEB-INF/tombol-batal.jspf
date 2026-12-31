@@ -1,0 +1,6 @@
+<% if (p.bolehDibatalkan()) { %>
+  <form method="post" action="<%= php %>batal.php" data-tanya="Batalkan <%= p.judul() %>? Pesanan yang sudah dibatalkan tidak bisa dikembalikan.">
+    <input type="hidden" name="pesanan_id" value="<%= p.getId() %>">
+    <button class="tombol bahaya" type="submit">Batalkan Pesanan</button>
+  </form>
+<% } %>

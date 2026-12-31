@@ -1,0 +1,16 @@
+<%
+    if (akun == null) {
+        // Simpan alamat halaman ini supaya bisa kembali setelah login.
+        String tuju = request.getServletPath().substring(1);
+        if (request.getQueryString() != null) {
+            tuju += "?" + request.getQueryString();
+        }
+        response.sendRedirect(ctx + "/login.jsp?tuju=" + java.net.URLEncoder.encode(tuju, "UTF-8"));
+        return;
+    }
+    if (akun instanceof Admin) {
+        response.sendRedirect(ctx + "/DashboardServlet");
+        return;
+    }
+    Pelanggan pelanggan = (Pelanggan) akun;
+%>
